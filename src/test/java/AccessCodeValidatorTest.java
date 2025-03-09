@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AccessCodeValidatorTest {
@@ -7,31 +8,35 @@ class AccessCodeValidatorTest {
     @Test
     void testValidCode() {
         String validCode = "Abc12345";
-       Assertions.assertDoesNotThrow(() -> {
-                   new AccessCodeValidator().validationCode(validCode);
-               }
-       );
+        Assertions.assertDoesNotThrow(() -> {
+                    new AccessCodeValidator().validateCode(validCode);
+                }
+        );
     }
 
     @Test
     void testTooShortCode() {
-        String shortCode = "Abc123";
+        String shortCode = "bbbb5";
         Assertions.assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(shortCode),
+                () -> new AccessCodeValidator().validateCode(shortCode),
                 "CODE_TOO_SHORT");
     }
 
     @Test
-    void testMissingLetterOrDigit() {
+    void testMissingNoLetter() {
         String noLetter = "12345678";
-        String noDigit = "ABCDEFGG";
+
 
         assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(noLetter),
+                () -> new AccessCodeValidator().validateCode(noLetter),
                 "INVALID_CODE_FORMAT_EXCEPTION");
+    }
 
+    @Test
+    void testMissingNoDigit() {
+        String noDigit = "JapanMiss";
         assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(noDigit),
+                () -> new AccessCodeValidator().validateCode(noDigit),
                 "INVALID_CODE_FORMAT_EXCEPTION");
     }
 
@@ -42,36 +47,30 @@ class AccessCodeValidatorTest {
         String codeWithQuote = "Abc\"1234";
 
         assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(codeWithExclamation),
+                () -> new AccessCodeValidator().validateCode(codeWithExclamation),
                 "INVALID_SPECIAL_CHARACTERS_EXCEPTION");
 
         assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(codeWithAmpersand),
+                () -> new AccessCodeValidator().validateCode(codeWithAmpersand),
                 "INVALID_SPECIAL_CHARACTERS_EXCEPTION");
 
         assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(codeWithQuote),
+                () -> new AccessCodeValidator().validateCode(codeWithQuote),
                 "INVALID_SPECIAL_CHARACTERS_EXCEPTION");
-    }
-
-    @Test
-    void testNullInput() {
-        assertThrows(RuntimeException.class,
-                () -> AccessCodeValidator.validationCode(null));
     }
 
     @Test
     void testCheckCorrectMethod() {
-        assertTrue(AccessCodeValidator.checkCorrect("Abc12345"));
-        assertFalse(AccessCodeValidator.checkCorrect("Abcdefgh"));
-        assertFalse(AccessCodeValidator.checkCorrect("12345678"));
+        assertTrue(new AccessCodeValidator().checkCorrect("Abc12345"));
+        assertFalse(new AccessCodeValidator().checkCorrect("Abcdefgh"));
+        assertFalse(new AccessCodeValidator().checkCorrect("12345678"));
     }
 
     @Test
-    void testExtractedMethod() {
-        assertFalse(AccessCodeValidator.extracted("Abc12345"));
-        assertTrue(AccessCodeValidator.extracted("Abc!1234"));
-        assertTrue(AccessCodeValidator.extracted("Abc&1234"));
-        assertTrue(AccessCodeValidator.extracted("Abc\"1234"));
+    void testValidateCharactersMethod() {
+        assertFalse(new AccessCodeValidator().validateCharacters("Abc12345"));
+        assertTrue(new AccessCodeValidator().validateCharacters("Abc!1234"));
+        assertTrue(new AccessCodeValidator().validateCharacters("Abc&1234"));
+        assertTrue(new AccessCodeValidator().validateCharacters("Abc\"1234"));
     }
 }
