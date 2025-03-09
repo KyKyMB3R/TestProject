@@ -1,24 +1,24 @@
 public class AccessCodeValidator {
 
 
-    public static void validationCode(String code) {
+    public void validateCode(String code) {
         if (code.length() < 8) {
             throw new RuntimeException("CODE_TOO_SHORT");
         }
         if (!checkCorrect(code)) {
             throw new RuntimeException("INVALID_CODE_FORMAT_EXCEPTION");
         }
-        if (extracted(code)) {
+        if (validateCharacters(code)) {
             throw new RuntimeException("INVALID_SPECIAL_CHARACTERS_EXCEPTION");
         }
 
     }
 
-    public static boolean checkCorrect(String code) {
+    public boolean checkCorrect(String code) {
         return code.matches(".*[a-zA-Z].*") && code.matches(".*[0-9].*");
     }
 
-    static boolean extracted(String code) {
+    public boolean validateCharacters(String code) {
         String specialChars = "!\"&";
         for (char c : specialChars.toCharArray()) {
             if (code.indexOf(c) != -1) {
