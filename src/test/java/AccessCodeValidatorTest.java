@@ -6,6 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AccessCodeValidatorTest {
     @Test
+    void testValidCode() {
+        String validCode = "Abc12345";
+        Assertions.assertDoesNotThrow(() -> {
+                    new AccessCodeValidator().validateCode(validCode);
+                }
+        );
+    }
+    @Test
     void testTooShortCode() {
         String shortCode = "Abc123";
         RuntimeException exception = Assertions.assertThrows(RuntimeException.class,
