@@ -2,8 +2,8 @@ package Test11;
 
 abstract class BatteryDevice {
     protected String name;
-    protected int batteryCapacity;  // Общая емкость аккумулятора
-    protected int currentCharge;    // Текущий заряд
+    protected int batteryCapacity;
+    protected int currentCharge;
 
     public BatteryDevice(String name) {
         this.name = name;
