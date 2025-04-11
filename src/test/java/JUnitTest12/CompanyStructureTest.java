@@ -50,4 +50,14 @@ public class CompanyStructureTest {
         assertEquals(1, developers.size());
         assertEquals("Игорь", developers.get(0));
     }
+    @Test
+    public void testSimulateWorkingDay() {
+        CompanyStructure company = new CompanyStructure();
+        Manager manager = new Manager("Анна", false);
+        Developer developer = new Developer("Игорь", false, manager);
+        company.addEmployee(manager);
+        company.addEmployee(developer);
+        assertEquals("[Анна проводит митинги, Игорь пишет код]", String.valueOf(company.simulateWorkingDay()));
+
+    }
 }
