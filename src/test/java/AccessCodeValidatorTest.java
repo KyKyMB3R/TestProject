@@ -13,7 +13,6 @@ class AccessCodeValidatorTest {
                 }
         );
     }
-
     @Test
     void testTooShortCode() {
         String shortCode = "Abc123";
