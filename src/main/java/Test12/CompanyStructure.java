@@ -42,15 +42,4 @@ public class CompanyStructure {
         }
         return devs;
     }
-
-    public static void main(String[] args) {
-        CompanyStructure company = new CompanyStructure();
-        Manager manager = new Manager("Анна", false);
-        Developer developer = new Developer("Игорь", false, manager);
-        company.addEmployee(manager);
-        company.addEmployee(developer);
-        String a = String.valueOf(company.simulateWorkingDay());
-
-        System.out.println(a);
-    }
 }
