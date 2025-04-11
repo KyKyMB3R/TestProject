@@ -13,6 +13,7 @@ class AccessCodeValidatorTest {
                 }
         );
     }
+
     @Test
     void testTooShortCode() {
         String shortCode = "Abc123";
@@ -61,5 +62,4 @@ class AccessCodeValidatorTest {
                 () -> new AccessCodeValidator().validateCode(codeWithQuote));
         assertEquals("INVALID_SPECIAL_CHARACTERS_EXCEPTION", exception.getMessage());
     }
-
 }

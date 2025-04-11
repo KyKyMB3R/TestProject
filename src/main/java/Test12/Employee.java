@@ -1,6 +1,6 @@
 package Test12;
 
-abstract class Employee {
+public abstract class Employee {
     String name;
     boolean isVacationing;
     public Employee(String name, boolean isVacationing) {

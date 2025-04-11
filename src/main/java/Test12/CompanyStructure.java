@@ -2,6 +2,7 @@ package Test12;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CompanyStructure {
     private List<Employee> employees = new ArrayList<>();
@@ -31,15 +32,14 @@ public class CompanyStructure {
     }
 
     public List<String> getDevelopersByManager(Manager manager) {
-        List<String> devs = new ArrayList<>();
-        for (Employee e : employees) {
-            if (e instanceof Developer) {
-                Developer d = (Developer) e;
-                if (d.getManager().equals(manager)) {
-                    devs.add(d.getName());
-                }
-            }
+        List<String> developers = employees.stream()
+                .filter(employers -> employers instanceof Developer)
+                .map(employers -> (Developer) employers)
+                .filter(developer -> developer.getManager().equals(manager))
+                .map(Developer::getName)
+                .collect(Collectors.toList());
+
+            return developers;
         }
-        return devs;
-    }
 }
+
